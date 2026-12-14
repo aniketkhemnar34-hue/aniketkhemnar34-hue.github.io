@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BassVy — Privacy Policy & Terms</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #111b33 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 18px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 26px;
+      backdrop-filter: blur(12px);
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    h2 { font-size: 17px; margin: 22px 0 8px; color: #e2e8f0; }
+    p, li { color: #cbd5e1; font-size: 14.5px; }
+    ul { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); }
+    .box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">BassVy · Privacy Policy (2026-12-14-v1.0.7)</div>
+    <h1>Privacy Policy</h1>
+    <div class="meta">Effective &amp; Last Updated: December 14, 2026 &nbsp;|&nbsp; Developer: AirWave (musikar581011@gmail.com)</div>
+
+    <div class="box">
+      <strong>No Microphone Permission &amp; Optional Contextual Ads:</strong> BassVy does not request <code>RECORD_AUDIO</code>, never records audio, and never loads ad SDKs before consent. You can decline optional contextual advertising and still use BassVy, or withdraw ad consent anytime inside the app.
+    </div>
+
+    <h2>1. Permissions &amp; On-Device Data</h2>
+    <ul>
+      <li><strong>No Microphone Access:</strong> Visual animations run procedurally on-device; <code>RECORD_AUDIO</code> is not requested or declared.</li>
+      <li><strong>READ_MEDIA_AUDIO / READ_EXTERNAL_STORAGE:</strong> Reads only the local audio file title and stream you pick for the in-app player.</li>
+      <li><strong>MODIFY_AUDIO_SETTINGS &amp; FOREGROUND_SERVICE:</strong> Controls system audio DSP effects, 50% hearing-safety volume alerts, and background audio processing.</li>
+      <li><strong>Local Preferences &amp; Consent Record:</strong> Session timers (with SHA-256 checksums), policy version, consent timestamps, and opt-in preferences are saved locally in private <code>SharedPreferences</code> with OS backups disabled (<code>allowBackup="false"</code>).</li>
+    </ul>
+
+    <h2>2. Non-Personalized Advertising Disclosure</h2>
+    <p>Personalised advertising and behavioural interest profiling are disabled. Only when you optionally enable contextual ads, our advertising partners may still process limited technical information for contextual advertising, ad delivery, frequency capping, fraud prevention and aggregated reporting:</p>
+    <ul>
+      <li><strong>Google Play:</strong> <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob</a> + Google UMP CMP configured with <code>npa = "1"</code> (Non-Personalized Ads) and <code>PublisherPrivacyPersonalizationState.DISABLED</code> (cold-start pre-init provider removed).</li>
+      <li><strong>Amazon Appstore:</strong> <a href="https://answers.chartboost.com/en-us/articles/200780269" target="_blank" rel="noopener">Chartboost</a> configured with <code>GDPR.NON_BEHAVIORAL</code>, <code>CCPA.OPT_OUT_SALE</code>, and <code>COPPA(false)</code>.</li>
+      <li><strong>Privacy Sandbox Removed:</strong> Android <code>ACCESS_ADSERVICES_TOPICS</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code>, and <code>ACCESS_ADSERVICES_AD_ID</code> permissions are removed in both release builds.</li>
+      <li><strong>Technical Signals Used (When Ads Enabled):</strong> Advertising ID (<code>AD_ID</code> permission, for frequency capping/fraud defense), transient IP-derived coarse region/language, device model/OS version, and ad impression/click events.</li>
+    </ul>
+
+    <h2>3. Data Retention &amp; Deletion</h2>
+    <ul>
+      <li><strong>On-Device Preferences &amp; Consent Records:</strong> Stored locally only until you withdraw consent, clear app storage, or uninstall BassVy.</li>
+      <li><strong>Transient Audio Data:</strong> Audio titles and PCM playback buffers are kept strictly in RAM during playback and discarded immediately when stopped.</li>
+      <li><strong>Advertising Partner Logs (When Ads Opted In):</strong> Retained by Google AdMob / Chartboost strictly in accordance with their published operational &amp; anti-fraud retention schedules.</li>
+    </ul>
+
+    <h2>4. Global Privacy Compliance &amp; User Rights</h2>
+    <ul>
+      <li><strong>India (DPDP Act 2023 / Rules 2025):</strong> Clear notice, separate optional ad choice prior to SDK initialization, instant in-app withdrawal, and grievance support via email.</li>
+      <li><strong>EU / UK (GDPR, UK GDPR, ePrivacy, PECR):</strong> Freely given separate ad consent with recorded timestamp &amp; policy version, contextual non-personalized mode only, and one-tap withdrawal in Privacy settings.</li>
+      <li><strong>United States (CCPA / CPRA):</strong> No selling or sharing of personal information for cross-context behavioral advertising (<code>CCPA.OPT_OUT_SALE</code> active).</li>
+      <li><strong>Children's Privacy (COPPA):</strong> BassVy is a general-audience audio utility <strong>not directed to children under 13</strong>.</li>
+    </ul>
+
+    <h2>5. Controls &amp; Contact</h2>
+    <p>Withdraw or re-enable contextual ads anytime inside the app's <strong>Privacy Policy</strong> dialog, reset or delete your Android/Fire Advertising ID under <strong>Settings → Privacy → Ads</strong>, or uninstall to wipe all local app data. Contact: <a href="mailto:musikar581011@gmail.com">musikar581011@gmail.com</a>.</p>
+  </div>
+</body>
+</html>
