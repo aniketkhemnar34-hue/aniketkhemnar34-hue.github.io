@@ -231,7 +231,37 @@
       font-size: 1.01rem;
       line-height: 1.62;
       max-width: 540px;
-      margin-bottom: 26px;
+      margin-bottom: 18px;
+    }
+
+    .store-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: linear-gradient(145deg, rgba(245, 208, 118, 0.14), rgba(56, 189, 248, 0.06));
+      border: 1px solid rgba(245, 208, 118, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .store-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(245, 208, 118, 0.22), rgba(56, 189, 248, 0.10));
     }
 
     /* Live Mode Switcher + Animated Spectrum Strip */
@@ -563,6 +593,14 @@
           <p class="hero-sub">
             7.1 discrete cinema virtualization, Mid/Side 360° separation, and live Head Space focus — processed locally on your device without microphone access.
           </p>
+          <div class="store-actions">
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.sonicaura.app" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zm12.7 12.9-3.1-3.2v-.2l3.1-3.2.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1.1zm-11.4 7 9.6-9.6-2.9-2.9-8 11.4c.4.4.9.6 1.3 1.1z"/>
+              </svg>
+              Get BassVy on Google Play
+            </a>
+          </div>
           <div class="mode-bar" role="tablist" aria-label="Acoustic profile preview">
             <button class="mode-pill active" data-mode="surround" type="button">7.1 Surround</button>
             <button class="mode-pill" data-mode="multi360" type="button">360° Multi-Layer</button>
@@ -668,6 +706,7 @@
     <div class="legal-bar glass">
       <div><strong>BassVy Audio</strong> · Android &amp; Amazon Appstore</div>
       <div class="legal-links">
+        <a href="https://play.google.com/store/apps/details?id=com.sonicaura.app" target="_blank" rel="noopener noreferrer">Google Play</a>
         <a href="/privacy-policy.html">Privacy Policy</a>
         <a href="/privacy-policy.html#terms">Terms of Service</a>
         <a href="/app-ads.txt">app-ads.txt</a>
