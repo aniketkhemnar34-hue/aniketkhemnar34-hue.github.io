@@ -1,245 +1,1014 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BassVy — Next-Gen Spatial Audio Engine</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #0a0c14;
-            --accent-cyan: #06b6d4;
-            --accent-purple: #8b5cf6;
-            --accent-glow: rgba(6, 182, 212, 0.35);
-            --card-bg: rgba(22, 27, 46, 0.65);
-            --border-glass: rgba(255, 255, 255, 0.08);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BassVy — Spatial Acoustics &amp; Head Space</title>
+  <meta name="description" content="On-device 7.1 Virtual Surround, 360° Multi-Layer acoustics, and interactive Head Space sound focus for Android." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070c;
+      --glass: rgba(15, 20, 32, 0.56);
+      --glass-strong: rgba(18, 24, 38, 0.72);
+      --glass-rim: rgba(255, 255, 255, 0.14);
+      --glass-edge: rgba(255, 255, 255, 0.06);
+      --text: #f3f6fb;
+      --muted: #8c9bb0;
+      --dim: #5d6b80;
+      --ice: #38bdf8;
+      --gold: #f5d076;
+      --gold-deep: #d49a2a;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow-x: hidden;
-            position: relative;
-        }
+    html { scroll-behavior: smooth; }
 
-        /* Ambient Background Glow */
-        .glow-orb {
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(139, 92, 246, 0.15) 50%, transparent 70%);
-            top: -150px;
-            filter: blur(80px);
-            z-index: 0;
-            pointer-events: none;
-        }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        .container {
-            max-width: 1080px;
-            width: 90%;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-            padding: 60px 0;
-            text-align: center;
-        }
+    /* Ambient dark liquid refraction backdrop */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 520px at 16% -8%, rgba(56, 189, 248, 0.11), transparent 62%),
+        radial-gradient(760px 480px at 88% 12%, rgba(245, 208, 118, 0.08), transparent 65%),
+        radial-gradient(1000px 600px at 50% 108%, rgba(30, 58, 95, 0.18), transparent 60%),
+        #05070c;
+    }
 
-        /* Hero Header */
-        .brand-badge {
-            display: inline-block;
-            padding: 6px 16px;
-            background: rgba(6, 182, 212, 0.1);
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            border-radius: 50px;
-            color: var(--accent-cyan);
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            margin-bottom: 24px;
-            text-transform: uppercase;
-        }
+    .liquid-caustic {
+      position: absolute;
+      width: 62vw;
+      height: 62vw;
+      max-width: 780px;
+      max-height: 780px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.22;
+      mix-blend-mode: screen;
+      animation: driftSlow 24s ease-in-out infinite alternate;
+    }
 
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            letter-spacing: -1.5px;
-            line-height: 1.15;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #ffffff 40%, var(--accent-cyan) 80%, var(--accent-purple) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .caustic-a {
+      top: -18%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%);
+    }
 
-        .hero-desc {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto 40px auto;
-            line-height: 1.6;
-        }
+    .caustic-b {
+      bottom: -22%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(245, 208, 118, 0.28), transparent 70%);
+      animation-delay: -11s;
+    }
 
-        /* Animated Pulse Ring */
-        .pulse-sphere {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            margin: 0 auto 50px auto;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-            box-shadow: 0 0 45px var(--accent-glow);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            animation: float 4s ease-in-out infinite;
-        }
+    @keyframes driftSlow {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(4%, 6%, 0) scale(1.07); }
+    }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-10px) scale(1.04); }
-        }
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
 
-        /* Feature Cards Grid */
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 24px;
-            margin: 50px 0;
-            text-align: left;
-        }
+    /* Liquid Glass Surface Primitive */
+    .glass {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.065) 0%, rgba(13, 18, 30, 0.62) 48%, rgba(8, 11, 19, 0.78) 100%);
+      border: 1px solid var(--glass-edge);
+      border-top-color: var(--glass-rim);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+        0 24px 60px -24px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(26px) saturate(155%);
+      -webkit-backdrop-filter: blur(26px) saturate(155%);
+    }
 
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-glass);
-            border-radius: 20px;
-            padding: 32px 28px;
-            backdrop-filter: blur(12px);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
+    /* Header Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      margin-bottom: 44px;
+    }
 
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(6, 182, 212, 0.4);
-        }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
 
-        .card-icon {
-            font-size: 2rem;
-            margin-bottom: 16px;
-        }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(245, 208, 118, 0.18), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(245, 208, 118, 0.35);
+    }
 
-        .card h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: #ffffff;
-        }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
 
-        /* Legal / Ad Section */
-        .info-panel {
-            background: rgba(15, 23, 42, 0.45);
-            border: 1px dashed var(--border-glass);
-            border-radius: 16px;
-            padding: 24px;
-            margin-top: 30px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
 
-        .info-panel a {
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 600;
-        }
+    .nav-links a.nav-cta {
+      color: var(--gold);
+      background: rgba(245, 208, 118, 0.09);
+      border: 1px solid rgba(245, 208, 118, 0.28);
+    }
 
-        .info-panel a:hover {
-            text-decoration: underline;
-        }
+    .nav-links a.nav-cta:hover {
+      background: rgba(245, 208, 118, 0.16);
+    }
 
-        footer {
-            margin-top: auto;
-            padding: 30px;
-            color: #475569;
-            font-size: 0.85rem;
-            text-align: center;
-        }
-    </style>
+    /* Hero Stage */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .hero-copy {
+      border-radius: 28px;
+      padding: 36px 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .version-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.15rem, 4.4vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.07;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    h1 span {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.01rem;
+      line-height: 1.62;
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+
+    /* Live Mode Switcher + Animated Spectrum Strip */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .mode-pill {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(10, 14, 24, 0.55);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-pill:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .mode-pill.active {
+      color: #0b0e17;
+      background: linear-gradient(135deg, var(--gold), #e8b84b);
+      border-color: rgba(245, 208, 118, 0.7);
+      font-weight: 600;
+      box-shadow: 0 6px 20px -6px rgba(245, 208, 118, 0.55);
+    }
+
+    .spectrum-frame {
+      border-radius: 18px;
+      background: rgba(6, 9, 16, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 16px 10px;
+    }
+
+    .spectrum-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .motion-toggle {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+
+    #spectrumCanvas {
+      width: 100%;
+      height: 112px;
+      display: block;
+    }
+
+    /* Interactive Head Space Stage Card */
+    .stage-card {
+      border-radius: 28px;
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .stage-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .stage-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .split-btn {
+      appearance: none;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.13);
+      color: var(--ice);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .split-btn.off {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+    }
+
+    .telemetry-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(5, 8, 14, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .pad-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 268px;
+      aspect-ratio: 1;
+      margin: 4px auto;
+      touch-action: none;
+    }
+
+    #headSpaceCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #headSpaceCanvas:active {
+      cursor: grabbing;
+    }
+
+    .stage-legend {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .dot-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* Bento Architecture Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .spec-card {
+      grid-column: span 6;
+      border-radius: 24px;
+      padding: 24px 24px 22px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .spec-card:hover {
+      border-top-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .spec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .icon-ring {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+    }
+
+    .icon-ring.ice {
+      color: var(--ice);
+    }
+
+    .spec-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--dim);
+      letter-spacing: 0.04em;
+    }
+
+    .spec-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .spec-card p {
+      font-size: 0.91rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Footer Bar */
+    .legal-bar {
+      border-radius: 20px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .legal-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .legal-links a:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--dim);
+    }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; }
+      .spec-card { grid-column: span 12; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { border-radius: 20px; padding: 12px 14px; }
+      .hero-copy { padding: 26px 20px 20px; }
+      .stage-card { padding: 20px 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .liquid-caustic, .live-dot { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <div class="ambient-field" aria-hidden="true">
+    <div class="liquid-caustic caustic-a"></div>
+    <div class="liquid-caustic caustic-b"></div>
+  </div>
 
-    <div class="glow-orb"></div>
+  <div class="shell">
+    <header class="topbar glass">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5d076" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" stroke="#38bdf8" stroke-opacity="0.8" />
+          </svg>
+        </span>
+        BassVy
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#acoustics">Acoustics</a>
+        <a href="/privacy-policy.html#terms">Terms</a>
+        <a href="/privacy-policy.html" class="nav-cta">Privacy &amp; Terms</a>
+      </nav>
+    </header>
 
-    <div class="container">
-        <div class="brand-badge">Engineered for Audiophiles</div>
-        
-        <h1>BassVy</h1>
-        <p class="hero-desc">
-            Transform everyday stereo sound into discrete 7.1 Virtual Cinema Surround and 360° Multi-Layer spatial acoustics with ultra-low latency hardware DSP.
-        </p>
-
-        <div class="pulse-sphere">🎧</div>
-
-        <div class="features">
-            <div class="card">
-                <div class="card-icon">🎬</div>
-                <h3>7.1 Cinema Surround</h3>
-                <p>Virtualizes 8 discrete cinema speaker channels over any headphones. Anchored center dialogue, punchy subwoofer, and dynamic side-rear surround stage.</p>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🌐</div>
-                <h3>360° Multi-Layer</h3>
-                <p>Spectral M/S layer separation anchors lead vocals front-center while expanding instruments wide and diffusing reverbs into open 3D space.</p>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🎯</div>
-                <h3>Head Space 360°</h3>
-                <p>Drag Vocals &amp; Stage orbs freely in 360°, switch acoustic rooms (Studio, Car Cabin, Theater Hall, Live Arena), or rotate your phone with Motion Anchor.</p>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🛡️</div>
-                <h3>Bit-Perfect &amp; Private</h3>
-                <p>100% on-device DSP processing. No media files, microphone data, motion sensor streams, or personal audio ever leave your hardware.</p>
-            </div>
+    <section class="hero">
+      <div class="hero-copy glass">
+        <div>
+          <div class="version-line">
+            <span class="live-dot"></span>
+            <span>BASSVY ANDROID AUDIO ENGINE · v2.0.4</span>
+          </div>
+          <h1>Spatial acoustics, <span>shaped in real time.</span></h1>
+          <p class="hero-sub">
+            7.1 discrete cinema virtualization, Mid/Side 360° separation, and live Head Space focus — processed locally on your device without microphone access.
+          </p>
+          <div class="mode-bar" role="tablist" aria-label="Acoustic profile preview">
+            <button class="mode-pill active" data-mode="surround" type="button">7.1 Surround</button>
+            <button class="mode-pill" data-mode="multi360" type="button">360° Multi-Layer</button>
+            <button class="mode-pill" data-mode="headspace" type="button">Head Space</button>
+            <button class="mode-pill" data-mode="theater" type="button">Theater Hall</button>
+          </div>
         </div>
 
-        <div class="info-panel">
-            <div><strong>Publisher:</strong> BassVy</div>
-            <div><strong>Legal:</strong> <a href="/privacy-policy.html">Privacy Policy &amp; Terms</a></div>
-            <div><strong>Support:</strong> <a href="mailto:bassvyaudio@gmail.com">bassvyaudio@gmail.com</a></div>
-            <div><strong>Verification:</strong> <a href="/app-ads.txt">app-ads.txt</a></div>
+        <div class="spectrum-frame">
+          <div class="spectrum-head">
+            <span id="modeTelemetry">DSP: 7.1 VIRTUAL STAGE · UNITY LIMITER -1.0 dBFS</span>
+            <button id="motionToggleBtn" class="motion-toggle" type="button">Pause Wave</button>
+          </div>
+          <canvas id="spectrumCanvas" aria-label="Live harmonic frequency animation"></canvas>
         </div>
+      </div>
+
+      <div class="stage-card glass">
+        <div class="stage-header">
+          <div>
+            <div class="stage-title">Head Space 360° Pad</div>
+            <div class="stage-caption">Drag either orb across the room or toggle Split</div>
+          </div>
+          <button id="splitToggleBtn" class="split-btn" type="button">Split: ON</button>
+        </div>
+
+        <div class="telemetry-strip">
+          <span id="leftReadout">L 0.00ms · +0.0dB</span>
+          <span>ITD / ILD</span>
+          <span id="rightReadout">R 0.00ms · +0.0dB</span>
+        </div>
+
+        <div class="pad-wrap">
+          <canvas id="headSpaceCanvas" aria-label="Interactive 360 degree sound focus control"></canvas>
+        </div>
+
+        <div class="stage-legend">
+          <span><span class="dot-swatch" style="background: var(--gold);"></span>Vocals / Lead</span>
+          <span id="stageLegendItem"><span class="dot-swatch" style="background: var(--ice);"></span>Stage / Band</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="acoustics" class="bento">
+      <article class="spec-card glass">
+        <div class="spec-top">
+          <div class="icon-ring">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="M8 10h8M8 14h5" />
+            </svg>
+          </div>
+          <span class="spec-tag">120 Hz LFE · PINNA FILTER</span>
+        </div>
+        <h2>7.1 Virtual Cinema</h2>
+        <p>Separates front dialogue lock, deep sub-bass below 120 Hz, and cross-delayed side and rear reflections while matching unity loudness automatically.</p>
+      </article>
+
+      <article class="spec-card glass">
+        <div class="spec-top">
+          <div class="icon-ring ice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="12" r="8" />
+              <ellipse cx="12" cy="12" rx="8" ry="3.2" />
+            </svg>
+          </div>
+          <span class="spec-tag">M/S MATRIX · ZERO MIC</span>
+        </div>
+        <h2>360° Multi-Layer Split</h2>
+        <p>Routes center lead vocals independently from wide stereo instruments and hall ambience, keeping bass centered and crisp across headphones and car cabins.</p>
+      </article>
+
+      <article class="spec-card glass">
+        <div class="spec-top">
+          <div class="icon-ring">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+            </svg>
+          </div>
+          <span class="spec-tag">GYRO ANCHOR · 4 ROOMS</span>
+        </div>
+        <h2>Head Space &amp; Motion Anchor</h2>
+        <p>Pick Studio, Car Cabin, Theater Hall, or Live Arena acoustics. Enable Motion Anchor to rotate your soundstage 360° as you turn or tilt your phone.</p>
+      </article>
+
+      <article class="spec-card glass">
+        <div class="spec-top">
+          <div class="icon-ring ice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M12 3l7 3v5c0 5-3.2 8.8-7 10-3.8-1.2-7-5-7-10V6l7-3z" />
+              <path d="M9.5 12l1.8 1.8 3.5-3.6" />
+            </svg>
+          </div>
+          <span class="spec-tag">ON-DEVICE DSP · AES-GCM</span>
+        </div>
+        <h2>Local Privacy by Design</h2>
+        <p>No microphone permission, no background audio uploads, and optional non-personalized ads only on the free tier. Manage consent or delete cloud data anytime in-app.</p>
+      </article>
+    </section>
+
+    <div class="legal-bar glass">
+      <div><strong>BassVy Audio</strong> · Android &amp; Amazon Appstore</div>
+      <div class="legal-links">
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/privacy-policy.html#terms">Terms of Service</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+        <a href="mailto:bassvyaudio@gmail.com">bassvyaudio@gmail.com</a>
+      </div>
     </div>
 
     <footer>
-        &copy; 2026 BassVy. All rights reserved. Precision Spatial Audio Engineering.
+      &copy; 2026 BassVy · Precision Spatial Audio Software
     </footer>
+  </div>
 
+  <script>
+    (function () {
+      const spectrumCanvas = document.getElementById('spectrumCanvas');
+      const sCtx = spectrumCanvas.getContext('2d');
+      const hsCanvas = document.getElementById('headSpaceCanvas');
+      const hCtx = hsCanvas.getContext('2d');
+      const modeLabel = document.getElementById('modeTelemetry');
+      const motionBtn = document.getElementById('motionToggleBtn');
+      const splitBtn = document.getElementById('splitToggleBtn');
+      const leftReadout = document.getElementById('leftReadout');
+      const rightReadout = document.getElementById('rightReadout');
+      const stageLegendItem = document.getElementById('stageLegendItem');
+
+      const modes = {
+        surround: { label: 'DSP: 7.1 VIRTUAL STAGE · UNITY LIMITER -1.0 dBFS', bass: 1.0, mid: 0.72, air: 0.68, pulseHz: 2.1, fx: 0.0, fy: 0.74 },
+        multi360: { label: 'DSP: 360° MULTI-LAYER M/S · WIDE DIFFUSION', bass: 0.82, mid: 0.86, air: 0.96, pulseHz: 1.6, fx: -0.35, fy: 0.56 },
+        headspace: { label: 'DSP: HEAD SPACE 360° · BINAURAL ITD/ILD FOCUS', bass: 0.78, mid: 0.94, air: 0.82, pulseHz: 1.35, fx: 0.42, fy: 0.52 },
+        theater: { label: 'DSP: THEATER HALL · DEEP ROOM REFLECTIONS', bass: 1.15, mid: 0.78, air: 0.88, pulseHz: 1.8, fx: 0.0, fy: 0.86 }
+      };
+
+      let activeMode = 'surround';
+      let paused = false;
+      let splitMode = true;
+      let focusX = 0.0, focusY = 0.68;
+      let stageX = -0.52, stageY = -0.34;
+      let dragTarget = null;
+      let userMovedOrb = false;
+      let phase = 0;
+
+      const barCount = 44;
+      const barHeights = new Float32Array(barCount);
+
+      function clampCircle(x, y) {
+        const r = Math.hypot(x, y);
+        return r > 1 ? { x: x / r, y: y / r } : { x, y };
+      }
+
+      function syncCanvasSize(canvas, cssW, cssH) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(cssW * dpr);
+        const h = Math.round(cssH * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        return dpr;
+      }
+
+      function updateTelemetry() {
+        const x = Math.max(-1, Math.min(1, focusX));
+        const a = Math.abs(x);
+        const farMs = (a * 0.42).toFixed(2);
+        const nearDb = (1.1 * a).toFixed(1);
+        const farDb = (-6.0 * a).toFixed(1);
+        if (x >= 0) {
+          leftReadout.textContent = `L ${farMs}ms · ${farDb}dB`;
+          rightReadout.textContent = `R 0.00ms · +${nearDb}dB`;
+        } else {
+          leftReadout.textContent = `L 0.00ms · +${nearDb}dB`;
+          rightReadout.textContent = `R ${farMs}ms · ${farDb}dB`;
+        }
+      }
+
+      document.querySelectorAll('.mode-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMode = btn.dataset.mode;
+          const m = modes[activeMode];
+          modeLabel.textContent = m.label;
+          if (!userMovedOrb) {
+            focusX = m.fx;
+            focusY = m.fy;
+            updateTelemetry();
+          }
+        });
+      });
+
+      motionBtn.addEventListener('click', () => {
+        paused = !paused;
+        motionBtn.textContent = paused ? 'Resume Wave' : 'Pause Wave';
+      });
+
+      splitBtn.addEventListener('click', () => {
+        splitMode = !splitMode;
+        splitBtn.textContent = splitMode ? 'Split: ON' : 'Split: OFF';
+        splitBtn.classList.toggle('off', !splitMode);
+        stageLegendItem.style.opacity = splitMode ? '1' : '0.35';
+      });
+
+      function pointerToCircle(ev) {
+        const rect = hsCanvas.getBoundingClientRect();
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const padR = Math.min(rect.width, rect.height) * 0.43;
+        return clampCircle((ev.clientX - rect.left - cx) / padR, (cy - (ev.clientY - rect.top)) / padR);
+      }
+
+      hsCanvas.addEventListener('pointerdown', (ev) => {
+        hsCanvas.setPointerCapture(ev.pointerId);
+        const pt = pointerToCircle(ev);
+        userMovedOrb = true;
+        if (splitMode) {
+          const df = Math.hypot(pt.x - focusX, pt.y - focusY);
+          const ds = Math.hypot(pt.x - stageX, pt.y - stageY);
+          dragTarget = ds < df ? 'stage' : 'focus';
+        } else {
+          dragTarget = 'focus';
+        }
+        if (dragTarget === 'stage') { stageX = pt.x; stageY = pt.y; }
+        else { focusX = pt.x; focusY = pt.y; }
+        updateTelemetry();
+      });
+
+      hsCanvas.addEventListener('pointermove', (ev) => {
+        if (!dragTarget) return;
+        const pt = pointerToCircle(ev);
+        if (dragTarget === 'stage') { stageX = pt.x; stageY = pt.y; }
+        else { focusX = pt.x; focusY = pt.y; }
+        updateTelemetry();
+      });
+
+      function endDrag() { dragTarget = null; }
+      hsCanvas.addEventListener('pointerup', endDrag);
+      hsCanvas.addEventListener('pointercancel', endDrag);
+
+      function drawSpectrum(dt) {
+        const rect = spectrumCanvas.getBoundingClientRect();
+        const dpr = syncCanvasSize(spectrumCanvas, rect.width, rect.height);
+        const w = rect.width;
+        const h = rect.height;
+        sCtx.save();
+        sCtx.scale(dpr, dpr);
+        sCtx.clearRect(0, 0, w, h);
+
+        const spec = modes[activeMode];
+        if (!paused) phase += dt * spec.pulseHz;
+
+        // Subtle horizon baseline
+        sCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+        sCtx.lineWidth = 1;
+        sCtx.beginPath();
+        sCtx.moveTo(0, h - 10);
+        sCtx.lineTo(w, h - 10);
+        sCtx.stroke();
+
+        // Multi-harmonic animated liquid bars + spline ribbon
+        const gap = w / barCount;
+        const barW = Math.max(2.5, gap * 0.44);
+        const pts = [];
+
+        for (let i = 0; i < barCount; i++) {
+          const u = i / (barCount - 1);
+          const bassEnv = Math.exp(-Math.pow(u * 3.1, 2)) * spec.bass;
+          const midEnv = Math.exp(-Math.pow((u - 0.46) * 3.4, 2)) * spec.mid;
+          const airEnv = Math.exp(-Math.pow((u - 0.84) * 3.8, 2)) * spec.air;
+          const wave =
+            0.42 +
+            0.28 * Math.sin(phase * 1.9 + u * 7.5) +
+            0.18 * Math.cos(phase * 3.1 - u * 11.2) +
+            0.12 * Math.sin(phase * 4.4 + u * 17.0);
+          const target = Math.max(0.08, Math.min(0.95, wave * (0.48 + 0.56 * (bassEnv + midEnv + airEnv) * 0.65)));
+          barHeights[i] += (target - barHeights[i]) * 0.16;
+
+          const bh = barHeights[i] * (h - 24);
+          const x = i * gap + (gap - barW) * 0.5;
+          const y = h - 10 - bh;
+          pts.push({ x: x + barW * 0.5, y });
+
+          const grad = sCtx.createLinearGradient(0, y, 0, h - 10);
+          grad.addColorStop(0, u < 0.55 ? 'rgba(245, 208, 118, 0.82)' : 'rgba(56, 189, 248, 0.82)');
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0.06)');
+          sCtx.fillStyle = grad;
+          sCtx.beginPath();
+          if (sCtx.roundRect) { sCtx.roundRect(x, y, barW, bh, 2); } else { sCtx.rect(x, y, barW, bh); }
+          sCtx.fill();
+        }
+
+        // Smooth acoustic envelope spline tracing peaks
+        sCtx.beginPath();
+        sCtx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) {
+          const prev = pts[i - 1];
+          const cur = pts[i];
+          const mx = (prev.x + cur.x) * 0.5;
+          const my = (prev.y + cur.y) * 0.5;
+          sCtx.quadraticCurveTo(prev.x, prev.y, mx, my);
+        }
+        sCtx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        sCtx.lineWidth = 1.25;
+        sCtx.stroke();
+        sCtx.restore();
+      }
+
+      function drawHeadSpace(nowMs) {
+        const rect = hsCanvas.getBoundingClientRect();
+        const dpr = syncCanvasSize(hsCanvas, rect.width, rect.height);
+        const w = rect.width;
+        const h = rect.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const padR = Math.min(w, h) * 0.43;
+
+        if (!paused && !userMovedOrb && !dragTarget) {
+          const t = nowMs * 0.00055;
+          stageX = Math.cos(t) * 0.56;
+          stageY = Math.sin(t * 0.8) * 0.48 - 0.14;
+        }
+
+        hCtx.save();
+        hCtx.scale(dpr, dpr);
+        hCtx.clearRect(0, 0, w, h);
+
+        // Stage fill + concentric sound rings
+        hCtx.fillStyle = 'rgba(8, 12, 22, 0.68)';
+        hCtx.beginPath();
+        hCtx.arc(cx, cy, padR, 0, Math.PI * 2);
+        hCtx.fill();
+
+        [1.0, 0.68, 0.36].forEach((f, idx) => {
+          hCtx.save();
+          if (idx > 0) hCtx.setLineDash([5, 5]);
+          hCtx.strokeStyle = idx === 0 ? 'rgba(245, 208, 118, 0.34)' : 'rgba(255, 255, 255, 0.09)';
+          hCtx.lineWidth = idx === 0 ? 1.4 : 1;
+          hCtx.beginPath();
+          hCtx.arc(cx, cy, padR * f, 0, Math.PI * 2);
+          hCtx.stroke();
+          hCtx.restore();
+        });
+
+        // Crosshair axes
+        hCtx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+        hCtx.lineWidth = 1;
+        hCtx.beginPath();
+        hCtx.moveTo(cx - padR, cy); hCtx.lineTo(cx + padR, cy);
+        hCtx.moveTo(cx, cy - padR); hCtx.lineTo(cx, cy + padR);
+        hCtx.stroke();
+
+        // Expanding acoustic pulse waves from Gold Focus orb
+        const gx = cx + focusX * padR;
+        const gy = cy - focusY * padR;
+        const pulse = (nowMs * 0.00075) % 1;
+        for (let k = 0; k < 2; k++) {
+          const p = (pulse + k * 0.5) % 1;
+          hCtx.strokeStyle = `rgba(245, 208, 118, ${(1 - p) * 0.28})`;
+          hCtx.lineWidth = 1.2;
+          hCtx.beginPath();
+          hCtx.arc(gx, gy, 11 + p * 34, 0, Math.PI * 2);
+          hCtx.stroke();
+        }
+
+        // Listener silhouette + energy arcs
+        const leftAlpha = 0.26 + Math.max(0, -focusX) * 0.68;
+        const rightAlpha = 0.26 + Math.max(0, focusX) * 0.68;
+        hCtx.lineWidth = 2.4;
+        hCtx.lineCap = 'round';
+        hCtx.strokeStyle = `rgba(245, 208, 118, ${leftAlpha})`;
+        hCtx.beginPath();
+        hCtx.arc(cx, cy, 18, Math.PI * 0.72, Math.PI * 1.28);
+        hCtx.stroke();
+
+        hCtx.strokeStyle = `rgba(245, 208, 118, ${rightAlpha})`;
+        hCtx.beginPath();
+        hCtx.arc(cx, cy, 18, -Math.PI * 0.28, Math.PI * 0.28);
+        hCtx.stroke();
+
+        hCtx.fillStyle = '#192234';
+        hCtx.strokeStyle = '#475569';
+        hCtx.lineWidth = 1.3;
+        hCtx.beginPath();
+        hCtx.arc(cx, cy, 10, 0, Math.PI * 2);
+        hCtx.fill();
+        hCtx.stroke();
+
+        // Cyan Split Stage orb
+        if (splitMode) {
+          const sx = cx + stageX * padR;
+          const sy = cy - stageY * padR;
+          hCtx.save();
+          hCtx.setLineDash([5, 5]);
+          hCtx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+          hCtx.lineWidth = 1.5;
+          hCtx.beginPath();
+          hCtx.moveTo(cx, cy);
+          hCtx.lineTo(sx, sy);
+          hCtx.stroke();
+          hCtx.restore();
+
+          hCtx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+          hCtx.beginPath(); hCtx.arc(sx, sy, 17, 0, Math.PI * 2); hCtx.fill();
+          hCtx.fillStyle = '#38bdf8';
+          hCtx.beginPath(); hCtx.arc(sx, sy, 9.5, 0, Math.PI * 2); hCtx.fill();
+          hCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          hCtx.beginPath(); hCtx.arc(sx, sy, 2.8, 0, Math.PI * 2); hCtx.fill();
+        }
+
+        // Gold Focus orb
+        hCtx.strokeStyle = 'rgba(245, 208, 118, 0.65)';
+        hCtx.lineWidth = 1.8;
+        hCtx.beginPath();
+        hCtx.moveTo(cx, cy);
+        hCtx.lineTo(gx, gy);
+        hCtx.stroke();
+
+        hCtx.fillStyle = 'rgba(245, 208, 118, 0.18)';
+        hCtx.beginPath(); hCtx.arc(gx, gy, 20, 0, Math.PI * 2); hCtx.fill();
+        hCtx.fillStyle = '#f5d076';
+        hCtx.beginPath(); hCtx.arc(gx, gy, 11.5, 0, Math.PI * 2); hCtx.fill();
+        hCtx.strokeStyle = '#d49a2a';
+        hCtx.lineWidth = 1.6;
+        hCtx.stroke();
+        hCtx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        hCtx.beginPath(); hCtx.arc(gx, gy, 3.4, 0, Math.PI * 2); hCtx.fill();
+
+        hCtx.restore();
+      }
+
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        drawSpectrum(dt);
+        drawHeadSpace(now);
+        requestAnimationFrame(frame);
+      }
+
+      updateTelemetry();
+      requestAnimationFrame(frame);
+    })();
+  </script>
 </body>
 </html>
