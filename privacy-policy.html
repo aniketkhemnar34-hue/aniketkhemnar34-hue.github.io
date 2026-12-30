@@ -58,10 +58,10 @@
   <div class="wrap">
     <div class="eyebrow">BassVy · Privacy Policy &amp; Terms (2026-12-28-v2.0.4)</div>
     <h1>Privacy Policy &amp; Terms</h1>
-    <div class="meta">Effective &amp; Last Updated: December 28, 2026 &nbsp;|&nbsp; Developer: BassVy (<a href="mailto:bassvyaudio@gmail.com">bassvyaudio@gmail.com</a>)</div>
+    <div class="meta">Effective &amp; Last Updated: December 30, 2026 &nbsp;|&nbsp; Developer: BassVy (<a href="mailto:bassvyaudio@gmail.com">bassvyaudio@gmail.com</a>)</div>
 
     <div class="box">
-      <strong>No Microphone Permission &amp; Optional Contextual Ads:</strong> BassVy does not request <code>RECORD_AUDIO</code>, never records your microphone, and never loads ad SDKs before consent. All spatial audio processing and local audio exports run strictly on-device.
+      <strong>No Microphone Permission &amp; Optional Contextual Ads:</strong> BassVy does not request <code>RECORD_AUDIO</code>, never records your microphone, and never loads ad SDKs before consent. All spatial audio processing, Head Space 360° sound focus, optional gyro motion tracking, and local audio exports run strictly on-device.
     </div>
 
     <h2>1. Permissions &amp; On-Device Data</h2>
@@ -69,8 +69,9 @@
       <li><strong>No Microphone Access:</strong> Visual animations run procedurally on-device; <code>RECORD_AUDIO</code> is not requested or declared.</li>
       <li><strong>READ_MEDIA_AUDIO / READ_EXTERNAL_STORAGE:</strong> Reads only the local audio files you explicitly pick for the in-app player and local Pro audio export.</li>
       <li><strong>MODIFY_AUDIO_SETTINGS, FOREGROUND_SERVICE &amp; POST_NOTIFICATIONS:</strong> Controls system audio DSP effects, 50% hearing-safety volume alerts, background spatial playback, and local media notification controls.</li>
+      <li><strong>Motion &amp; Orientation Sensor (Optional, On-Device Only):</strong> Read strictly in volatile RAM while Pro <strong>Head Space → Motion Anchor</strong> is enabled so rotating or tilting your phone controls sound focus 360° around you. Sensor data is never stored or transmitted off-device.</li>
       <li><strong>INTERNET &amp; ACCESS_NETWORK_STATE:</strong> Used for BassVy account sign-in/cloud sync, Google Play Billing verification, store update checks, and contextual ads (only when opted in on the free tier).</li>
-      <li><strong>Local Vault &amp; Preferences:</strong> Auth tokens and offline Pro passes are sealed with <code>AndroidKeyStore</code> AES-256-GCM; session timers, policy version, consent timestamps, and opt-in preferences stay locally in private <code>SharedPreferences</code> with OS backups disabled (<code>allowBackup="false"</code>).</li>
+      <li><strong>Local Vault &amp; Preferences:</strong> Auth tokens and offline Pro passes are sealed with <code>AndroidKeyStore</code> AES-256-GCM; Head Space settings, session timers, policy version, consent timestamps, and opt-in preferences stay locally in private <code>SharedPreferences</code> with OS backups disabled (<code>allowBackup="false"</code>).</li>
     </ul>
 
     <h2>2. BassVy Account, Cloud Sync &amp; Google Play Billing Data</h2>
@@ -79,7 +80,7 @@
       <li><strong>Email Address &amp; User ID:</strong> Used for account authentication (email/password or 8-digit Email OTP verification) and Pro seat ownership.</li>
       <li><strong>Install Device ID &amp; Device Model Name:</strong> A randomly generated per-install identifier and Android model name used strictly to enforce our <strong>1-active-device-at-a-time</strong> Pro seat limit and fraud prevention.</li>
       <li><strong>Purchase Verification Metadata:</strong> One-way SHA-256 purchase token hashes, subscription tier/expiry status, and promo coupon redemption status verified server-side against Google Play.</li>
-      <li><strong>Earbud Calibration Profiles (Optional Cloud Sync):</strong> Your custom EQ/spatial headphone profiles synced to your account so your tuning restores across devices.</li>
+      <li><strong>Head Space Preferences (On-Device Only):</strong> Your Head Space focus coordinates, acoustic room profile (Studio, Car Cabin, Theater Hall, Live Arena), Split Vocals/Stage toggle, and Motion Anchor settings are stored locally on your device.</li>
     </ul>
 
     <h2>3. Non-Personalized Advertising Disclosure (Free Tier)</h2>
@@ -93,9 +94,9 @@
 
     <h2>4. Data Retention &amp; Account Deletion</h2>
     <ul>
-      <li><strong>In-App Self-Service Account Deletion:</strong> Open <strong>BassVy Pro → Delete Account → Delete Forever</strong> inside the app to permanently delete your BassVy account, auth credentials, active device seat lock, Play purchase lock, and synced earbud presets immediately.</li>
+      <li><strong>In-App Self-Service Account Deletion:</strong> Open <strong>BassVy Pro → Delete Account → Delete Forever</strong> inside the app to permanently delete your BassVy account, auth credentials, active device seat lock, Play purchase lock, and Pro entitlement records immediately.</li>
       <li><strong>Email Deletion Requests:</strong> If you no longer have the app installed, email <a href="mailto:bassvyaudio@gmail.com">bassvyaudio@gmail.com</a> from your registered email address with subject <em>"Delete BassVy Account"</em> and we will permanently delete your account records within 7 days.</li>
-      <li><strong>On-Device Preferences &amp; Audio RAM:</strong> Audio titles and PCM playback buffers remain strictly in RAM during playback and are discarded immediately when stopped. Local preferences are wiped when you clear app storage or uninstall.</li>
+      <li><strong>On-Device Preferences, Sensors &amp; Audio RAM:</strong> Audio titles, PCM playback buffers, and optional Motion Anchor gyro readings remain strictly in RAM while active and are discarded immediately when stopped. Local preferences are wiped when you clear app storage or uninstall.</li>
       <li><strong>Advertising Partner Logs (When Ads Opted In):</strong> Retained by Google AdMob / Chartboost strictly per their published operational &amp; anti-fraud retention schedules.</li>
     </ul>
 
@@ -109,7 +110,7 @@
 
     <h2>6. Terms of Service Summary</h2>
     <ul>
-      <li><strong>Free Tier &amp; Pro Plans:</strong> Free installs include 4 hours of complimentary spatial audio, extendable via optional rewarded ads or a complimentary +1 hour daily pass plus continuous Basic EQ &amp; Stereo Player. BassVy Pro (Monthly, Annual auto-renewing subscriptions, and Lifetime one-time purchase via Google Play) unlocks unlimited 24/7 spatial audio, 5 Pro modes, local audio export, Earbud Calibration &amp; cloud sync, and zero ads. Subscriptions renew automatically unless cancelled in Google Play Subscriptions at least 24 hours before the renewal date.</li>
+      <li><strong>Free Tier &amp; Pro Plans:</strong> Free installs include 4 hours of complimentary spatial audio, extendable via optional rewarded ads or a complimentary +1 hour daily pass plus continuous Basic EQ &amp; Stereo Player. BassVy Pro (Monthly, Annual auto-renewing subscriptions, and Lifetime one-time purchase via Google Play) unlocks unlimited 24/7 spatial audio, additional Pro modes, local audio export, Head Space 360° sound focus (Split Vocals &amp; Stage, Acoustic Rooms, Motion Anchor gyro control, Micro-Drift &amp; Auto-Pause Car BT), and zero ads. Subscriptions renew automatically unless cancelled in Google Play Subscriptions at least 24 hours before the renewal date.</li>
       <li><strong>Single-Device Seat Policy:</strong> Each BassVy Pro account is active on one device at a time; tapping <em>"Use Pro on This Phone Instead"</em> moves Pro and signs out the previous phone.</li>
       <li><strong>Local Export &amp; Permitted Use:</strong> Process and export only audio files you own or have permission to use personally. Reverse engineering, vault/checksum tampering, coupon brute-forcing, or receipt abuse is prohibited.</li>
       <li><strong>Hearing Safety &amp; Software-Only Liability:</strong> Listening above 50% volume for prolonged periods can harm hearing. BassVy is provided "AS IS", and developer liability applies strictly to the BassVy software itself—not user-selected device volume, listening duration, third-party apps, or attached hardware.</li>
