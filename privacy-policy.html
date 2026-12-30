@@ -265,7 +265,7 @@
     <main id="privacy" class="doc-card glass">
       <div class="doc-head">
         <div>
-          <div class="eyebrow">Policy Version 2026-12-28-v2.0.4</div>
+          <div class="eyebrow">Policy Version 2026-12-30-v2.0.5</div>
           <h1>Privacy Policy &amp; Terms</h1>
           <div class="meta">Last Updated: December 30, 2026 &nbsp;·&nbsp; Contact: <a href="mailto:bassvyaudio@gmail.com">bassvyaudio@gmail.com</a></div>
         </div>
@@ -303,12 +303,12 @@
 
       <section id="ads" class="section-block">
         <h2>3. Non-Personalized Advertising Disclosure (Free Tier)</h2>
-        <p><strong>BassVy Pro</strong> removes all advertising. On the free tier, personalised advertising and behavioural interest profiling are disabled. Only when you optionally enable contextual ads, our advertising partners may process limited technical information for contextual advertising, ad delivery, frequency capping, fraud prevention, and aggregated reporting:</p>
+        <p><strong>BassVy Pro</strong> removes all advertising. On the free tier, personalised advertising and behavioural interest profiling are disabled. Ad SDKs remain uninitialized until you make an explicit choice during onboarding (<strong>Start Free with Contextual Ads</strong> vs <strong>Continue Without Ads</strong> — zero pre-checked boxes) or toggle ads inside Privacy Settings. When enabled, our advertising partners may use technical signals strictly for non-personalized contextual delivery, frequency capping, fraud prevention, and aggregated reporting:</p>
         <ul>
-          <li><strong>Google Play:</strong> <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob</a> + Google UMP CMP configured with <code>npa = "1"</code> (Non-Personalized Ads) and <code>PublisherPrivacyPersonalizationState.DISABLED</code> (cold-start pre-init provider removed).</li>
+          <li><strong>Google Play:</strong> <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob</a> + certified Google UMP CMP configured with <code>npa = "1"</code> (Non-Personalized Ads) and <code>PublisherPrivacyPersonalizationState.DISABLED</code> (cold-start pre-init provider removed). In the EEA, UK, and Switzerland, UMP manages regional consent options.</li>
           <li><strong>Amazon Appstore:</strong> <a href="https://answers.chartboost.com/en-us/articles/200780269" target="_blank" rel="noopener">Chartboost</a> configured with <code>GDPR.NON_BEHAVIORAL</code>, <code>CCPA.OPT_OUT_SALE</code>, and <code>COPPA(false)</code>.</li>
           <li><strong>Privacy Sandbox Removed:</strong> Android <code>ACCESS_ADSERVICES_TOPICS</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code>, and <code>ACCESS_ADSERVICES_AD_ID</code> permissions are removed in both release builds.</li>
-          <li><strong>Technical Signals Used (When Ads Enabled):</strong> Advertising ID (<code>AD_ID</code> permission, for frequency capping/fraud defense), transient IP-derived coarse region/language, device model/OS version, and ad impression/click events.</li>
+          <li><strong>Technical Signals Used (When Ads Enabled):</strong> Advertising ID (<code>AD_ID</code> permission) and local device storage/cache (strictly for frequency capping &amp; fraud defense), transient IP-derived coarse region/language, device model/OS version, and ad impression/click events.</li>
         </ul>
       </section>
 
@@ -326,7 +326,7 @@
         <h2>5. Global Privacy Compliance &amp; Children's Privacy</h2>
         <ul>
           <li><strong>India (DPDP Act 2023 / Rules 2025):</strong> Clear notice, separate optional ad choice prior to SDK initialization, instant in-app withdrawal, self-service account deletion, and grievance support via email.</li>
-          <li><strong>EU / UK (GDPR, UK GDPR, ePrivacy, PECR):</strong> Freely given separate ad consent with recorded timestamp &amp; policy version, contextual non-personalized mode only, and one-tap withdrawal in Privacy settings.</li>
+          <li><strong>EU / UK (GDPR, UK GDPR, ePrivacy, PECR):</strong> Zero pre-checked boxes and equal-prominence explicit onboarding choice (<em>Start Free with Contextual Ads</em> vs <em>Continue Without Ads</em>) before SDK initialization, recorded UTC consent timestamp &amp; policy version, Google UMP CMP integration, contextual non-personalized mode only, and one-tap withdrawal or UMP Options in Privacy settings.</li>
           <li><strong>United States (CCPA / CPRA):</strong> No selling or sharing of personal information for cross-context behavioral advertising (<code>CCPA.OPT_OUT_SALE</code> active).</li>
           <li><strong>Children's Privacy (COPPA):</strong> BassVy is a general-audience audio utility <strong>not directed to children under 13</strong>. We do not knowingly collect personal data from children.</li>
         </ul>
